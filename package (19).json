@@ -1,0 +1,9 @@
+const e=require('express'),c=require('cors'),a=e();a.use(c());const P=3537;
+let cache=null,lf=null,fc=0,ec=0;
+async function poll(){try{const r=await fetch('https://www.fisheries.noaa.gov/national/endangered-species-conservation/reducing-vessel-strikes-north-atlantic-right-whales',{cache:'no-store'});
+cache={slow_zones:'https://services.arcgis.com/C2iMLaZXnVAm2e0z/arcgis/rest/services/Slow_Zones/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson',
+sightings:'https://apps-nefsc.fisheries.noaa.gov/psb/surveys/MapperiframeWithText.html',
+_mwn_label:'North Atlantic Right Whale Protection'};lf=new Date().toISOString();fc++;}catch(e){ec++;}}
+poll();setInterval(poll,86400000);
+a.get('/',(q,r)=>r.json(cache||{}));a.get('/status',(q,r)=>r.json({service:'mwn-noaa-right-whale',lastFetch:lf,fetchCount:fc,errorCount:ec}));
+a.listen(P,()=>console.log('mwn-noaa-right-whale on '+P));

@@ -1,0 +1,11 @@
+const e=require('express'),c=require('cors'),a=e();a.use(c());const P=3540;
+let cache=null,lf=null,fc=0,ec=0;
+async function poll(){try{const[drap,radio]=await Promise.all([
+fetch('https://services.swpc.noaa.gov/json/goes/primary/xrays-1-day.json',{cache:'no-store'}),
+fetch('https://services.swpc.noaa.gov/products/alerts.json',{cache:'no-store'})]);
+cache={xrays:drap.ok?await drap.json():[],alerts:radio.ok?await radio.json():[],
+imagery:{drap:'https://services.swpc.noaa.gov/images/animations/d-rap/global/d-rap/latest.png'},
+_mwn_label:'SWPC D-RAP Radio Blackout'};lf=new Date().toISOString();fc++;}catch(e){ec++;}}
+poll();setInterval(poll,300000);
+a.get('/',(q,r)=>r.json(cache||{}));a.get('/status',(q,r)=>r.json({service:'mwn-swpc-drap',lastFetch:lf,fetchCount:fc,errorCount:ec}));
+a.listen(P,()=>console.log('mwn-swpc-drap on '+P));

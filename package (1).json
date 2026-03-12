@@ -1,0 +1,4 @@
+const e=require('express'),c=require('cors'),a=e();a.use(c());const P=3536;
+cache={data:{harvest_reports:'https://dnr.maryland.gov/wildlife/Pages/hunt_trap/deerharvest.aspx',turkey:'https://dnr.maryland.gov/wildlife/Pages/hunt_trap/turkeyharvest.aspx',bear:'https://dnr.maryland.gov/wildlife/Pages/hunt_trap/bear_response.aspx',cwd:'https://dnr.maryland.gov/wildlife/Pages/hunt_trap/cwd.aspx'},_mwn_label:'MD Wildlife Harvest Data'};
+a.get('/',(q,r)=>r.json(cache));a.get('/status',(q,r)=>r.json({service:'mwn-md-deer-harvest',status:'ok'}));
+a.listen(P,()=>console.log('mwn-md-deer-harvest on '+P));

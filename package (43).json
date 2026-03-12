@@ -1,0 +1,4 @@
+const e=require('express'),c=require('cors'),a=e();a.use(c());const P=3548;
+cache={products:{monthly_summary:'https://www.climate.gov/news-features',climate_dashboard:'https://www.climate.gov/maps-data/data-snapshots/start',state_summaries:'https://statesummaries.ncics.org/chapter/md/',sea_level:'https://tidesandcurrents.noaa.gov/sltrends/sltrends_station.shtml?id=8574680'},_mwn_label:'NOAA Climate.gov'};
+a.get('/',(q,r)=>r.json(cache));a.get('/status',(q,r)=>r.json({service:'mwn-climate-gov',status:'ok'}));
+a.listen(P,()=>console.log('mwn-climate-gov on '+P));
